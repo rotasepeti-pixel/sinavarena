@@ -11,7 +11,7 @@
   <main>
     <p class="brand">SINAVARENA</p>
     <h1>Gizlilik Politikası</h1>
-    <p class="meta">Son güncelleme: 8 Kasım 2026</p>
+    <p class="meta">Son güncelleme: 28 Kasım 2026</p>
 
     <p>
       Bu politika, <strong>SınavArena</strong> mobil uygulamasının (“Uygulama”) hangi kişisel verileri
@@ -78,9 +78,15 @@
 
     <h2>4. Verilerin paylaşıldığı hizmet sağlayıcılar</h2>
     <ul>
-      <li><strong>Supabase</strong> (veritabanı, kimlik doğrulama ve dosya depolama altyapısı). Verileriniz
-        Supabase'in <strong>Almanya (Frankfurt)</strong> bölgesindeki sunucularında saklanır; bu nedenle
-        verileriniz yurt dışına aktarılır.</li>
+      <li><strong>Sunucu altyapısı</strong>: veritabanı, kimlik doğrulama ve dosya depolama, Oracle Cloud'un
+        <strong>Almanya (Frankfurt)</strong> veri merkezinde kiralanan ve yalnızca SınavArena tarafından yönetilen sunucuda,
+        açık kaynaklı Supabase yazılımıyla çalışır. Önceki sürümlerde aynı veriler Supabase'in Almanya (Frankfurt)
+        bölgesinde saklanıyordu. Verileriniz her iki durumda da Almanya'da saklandığı için yurt dışına aktarılır.</li>
+      <li><strong>Resend</strong> (e-posta altyapısı): şifre sıfırlama ve e-posta onayı iletileri gönderilirken e-posta
+        adresiniz ve iletinin içeriği Resend'e iletilir.</li>
+      <li><strong>Soru yükleme</strong>: “Soru yükle” ile gönderdiğiniz PDF ve görseller, içindeki soruları okumak için
+        yapay zekâ metin okuma hizmetlerine (Google Gemini ve Türkiye'deki Evren dil modeli hizmeti) gönderilebilir.
+        Bu hizmetlere adınız, e-postanız veya sınav verileriniz gönderilmez.</li>
       <li><strong>OneSignal</strong> (anlık bildirim altyapısı): cihazınızın bildirim kimliği, hesap kimliğiniz
         ve bildirim tercihleriniz, bildirimleri iletmek için OneSignal'in ABD'deki sunucularında işlenir.</li>
       <li><strong>Google</strong>, yalnızca “Google ile giriş yap” seçeneğini kullanırsanız kimlik
@@ -102,9 +108,20 @@
 
     <h2>5. Güvenlik</h2>
     <p>
-      Uygulama ile sunucular arasındaki tüm iletişim şifreli (HTTPS) bağlantı üzerinden yapılır.
+      Uygulama ile sunucular arasındaki tüm iletişim şifreli (HTTPS/TLS) bağlantı üzerinden yapılır.
       Veritabanında satır düzeyinde erişim kuralları uygulanır: her kullanıcı yalnızca kendi verilerine
-      erişebilir; sınav cevap anahtarları sınav bitmeden kimseye gönderilmez.
+      erişebilir; sınav cevap anahtarları sınav bitmeden kimseye gönderilmez. Yönetim ve iç işlemler
+      (Premium tanımlama, bildirim gönderme gibi) yalnızca yetkili hesaplar ve sunucu tarafından yapılabilir.
+    </p>
+    <p>
+      Sunucuya yalnızca anahtarla (şifresiz) uzaktan erişilebilir, yönetim arayüzü internete kapalıdır, yalnızca
+      gerekli ağ bağlantı noktaları açıktır, işletim sistemi güvenlik güncellemeleri otomatik kurulur ve tekrarlanan
+      hatalı erişim denemeleri engellenir. Şifreler yalnızca tek yönlü özet (hash) olarak saklanır; gizli anahtarlar
+      uygulamanın içinde bulunmaz.
+    </p>
+    <p>
+      Bir güvenlik açığı fark ederseniz lütfen <a href="mailto:rotasepeti@gmail.com">rotasepeti@gmail.com</a>
+      adresine bildirin; en kısa sürede incelenir.
     </p>
 
     <h2>6. Saklama süresi ve hesap silme</h2>
