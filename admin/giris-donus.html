@@ -65,8 +65,19 @@
   // - Diğerleri (Google girişi, e-posta onayı): bilgi olduğu gibi uygulamaya taşınır; Chrome otomatik
   //   geçişi engellerse kullanıcı "Uygulamaya dön" düğmesiyle döner.
   (function () {
-    var SUPABASE = 'https://mjfplkinloddpcpdwpop.supabase.co';
-    var ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1qZnBsa2lubG9kZHBjcGR3cG9wIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIzNDU1MjksImV4cCI6MjEwNzkyMTUyOX0.4QUk6aqkhuPrLREaplPEi9rkhSCgvgyZtFBwvnTO6MQ'; // herkese açık (anon) anahtar; uygulamanın içinde de bulunur
+    // 11-28: iki sunucu var (eski Supabase + kendi sunucumuz api.sinavarena.tr). Hangisine bağlanılacağı
+    // oturum anahtarının 'iss' alanından anlaşılır; yeni uygulama yeni sunucudan, eski sürüm eskiden gelir.
+    var SUNUCULAR = {
+      'https://mjfplkinloddpcpdwpop.supabase.co': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1qZnBsa2lubG9kZHBjcGR3cG9wIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIzNDU1MjksImV4cCI6MjEwNzkyMTUyOX0.4QUk6aqkhuPrLREaplPEi9rkhSCgvgyZtFBwvnTO6MQ',
+      'https://api.sinavarena.tr': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYW5vbiIsImlzcyI6InN1cGFiYXNlIiwiaWF0IjoxNzk1ODg0NDIwLCJleHAiOjIxMTEyNDQ0MjB9.kKn9IHpA4S3qZ1Dkk3Nd3kWMqeicOR2pLwlSyrlbchg'
+    }; // herkese açık (anon) anahtarlar; uygulamanın içinde de bulunur
+    var SUPABASE = 'https://api.sinavarena.tr';
+    try {
+      var t0 = new URLSearchParams((location.hash || '').replace(/^#/, '')).get('access_token');
+      var iss = t0 ? JSON.parse(atob(t0.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).iss : '';
+      for (var k in SUNUCULAR) if (iss && iss.indexOf(k) === 0) SUPABASE = k;
+    } catch (e) {}
+    var ANON = SUNUCULAR[SUPABASE];
     var ek = location.hash || (location.search ? '#' + location.search.slice(1) : '');
     var p = new URLSearchParams(ek.replace(/^#/, ''));
     var $ = function (id) { return document.getElementById(id); };
